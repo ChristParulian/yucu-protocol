@@ -137,3 +137,9 @@ stellar contract invoke \
   --variedad "TYPICA" \
   --digest_hash cebc5b...
 ```
+
+## English summary
+
+This guide is for engineering students and resident researchers at the Instituto Tecnológico de Tlaxiaco (TecNM) who want to design, build, and test secure Soroban smart contracts in Rust on Stellar, with no previous Solidity or EVM knowledge needed. A Soroban contract uses `#![no_std]` so it compiles to a small WebAssembly (`.wasm`) file. Build it with `cargo build --release --target wasm32v1-none`, deploy it to Stellar Testnet with `stellar contract deploy`, and call its public functions with `stellar contract invoke`. Test the contract locally with `cargo test`, which simulates the blockchain environment without spending real funds; write one positive and one negative test for each rule, and use `mock_auths` rather than `mock_all_auths()` when testing who signed.
+
+Never change a balance or state without calling `require_auth()` on the account. Use `env.storage().temporary()` for data that may disappear and `env.storage().persistent()` only for ownership titles and origin attestations. Initialize in `__constructor`, not in an `initialize` function anyone could call first, and never put personal data on chain. The real Yucu contracts are `lot_passport` and `perpetual_royalties`, plus the Yucu index and rules for Attest Protocol; attestations themselves live in Attest Protocol. Two contracts are only for learning: `contracts/fair_escrow` is teaching material, and `contracts/attestation_registry` is only for practice.
