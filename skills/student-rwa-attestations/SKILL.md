@@ -91,3 +91,9 @@ El QR no guarda datos: lleva un enlace al verificador público (#142), por ejemp
 `https://<dominio-de-yucu>/01/<GTIN>/10/MIEL-001` (GS1 Digital Link; el dominio y el GTIN todavía no están definidos).
 
 Al escanearlo, el verificador lee la red directamente: el pasaporte en `lot_passport` y las atestaciones del lote en el índice de Yucu. Muestra quién firmó cada cosa y si sigue vigente. Solo prueba algo si el lote está registrado de verdad en testnet (#93).
+
+## English summary
+
+This guide is for TecNM Tlaxiaco students learning how a person in the Mixteca turns what they know — where a product comes from, their consent, a delivery, a weighing — into an attestation anyone can check on Stellar without trusting Yucu. An attestation is that verifiable proof. Lot passports live in Yucu's `lot_passport` contract; community origin, consent, collaboration, delivery, and weighing attestations live in Attest Protocol with Yucu's index and rules, while photos, descriptions, and prices stay in a database off chain. Yucu has no attestation registry of its own: `contracts/attestation_registry` is only for practice.
+
+Each attestation type has a public JSON manifest saying what to ask, which fields are public, hashed, or forbidden, how to confirm, and who signs. The person speaks or writes; the AI transcribes and fills only the manifest fields, leaving unclear fields empty to ask again; the app reads the draft back aloud and the person corrects it by voice or finger. Then the person signs with a PIN or QR card. The AI never signs, never issues on its own, and never certifies. Consent is signed by the artisan herself, and only she revokes it. On chain goes the minimum: municipality or region, category and variety from a closed list, volume in ranges, a photo hash, and no amounts, names, phone numbers, or coordinates.
